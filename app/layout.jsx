@@ -33,9 +33,9 @@ export const viewport = {
   ],
 };
 
-const TITLE = 'Manraj Chauhan — Full Stack Developer in Navi Mumbai, India';
+const TITLE = 'Manraj Chauhan — Full Stack Developer & YouTube Creator';
 const DESCRIPTION =
-  'Manraj Chauhan is a full stack developer in Navi Mumbai, India, building web applications, APIs and digital products with Next.js, React, Node.js and TypeScript.';
+  'Manraj Chauhan is a full stack developer and YouTube creator (DevUnfold) in Navi Mumbai, India, building web applications, APIs and digital products with Next.js, React, Node.js and TypeScript.';
 
 export const metadata = {
   metadataBase: new URL('https://manrajchauhan.com'),

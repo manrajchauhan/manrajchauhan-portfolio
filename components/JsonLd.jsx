@@ -1,11 +1,11 @@
-import { contact, personalIdentity, projects, skills } from '@/data/content';
+import { contact, creatorChannel, personalIdentity, projects, skills } from '@/data/content';
 
 const SITE = 'https://manrajchauhan.com';
 // Stamped at build time so ProfilePage shows when the profile last changed.
 const BUILT_AT = new Date().toISOString();
 
 export default function JsonLd() {
-  const sameAs = [contact.linkedin, contact.github].filter(Boolean);
+  const sameAs = [contact.linkedin, contact.github, creatorChannel.url].filter(Boolean);
 
   const graph = {
     '@context': 'https://schema.org',
@@ -57,15 +57,24 @@ export default function JsonLd() {
         inLanguage: 'en',
         mainEntity: { '@id': `${SITE}/#person` },
         isPartOf: { '@id': `${SITE}/#website` },
-        hasPart: projects
-          .filter((p) => p.url)
-          .map((p) => ({
+        hasPart: [
+          ...projects
+            .filter((p) => p.url)
+            .map((p) => ({
+              '@type': 'CreativeWork',
+              name: p.title,
+              url: p.url,
+              description: p.description,
+              creator: { '@id': `${SITE}/#person` },
+            })),
+          {
             '@type': 'CreativeWork',
-            name: p.title,
-            url: p.url,
-            description: p.description,
+            name: creatorChannel.name,
+            url: creatorChannel.url,
+            description: creatorChannel.description,
             creator: { '@id': `${SITE}/#person` },
-          })),
+          },
+        ],
       },
     ],
   };

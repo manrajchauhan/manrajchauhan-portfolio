@@ -101,10 +101,19 @@ export const skills = [
 export const personalIdentity = {
   name: 'Manraj Chauhan',
   domain: 'manrajchauhan.com',
-  role: 'Full Stack Developer',
+  role: 'Full Stack Developer & YouTube Creator',
   location: 'Navi Mumbai, India',
   // Shows a small "Available for work" badge in the hero when true.
   availableForWork: true,
+};
+
+export const creatorChannel = {
+  name: 'DevUnfold',
+  role: 'YouTube Creator',
+  description: 'Visual explainers on system design, design systems, and tech updates.',
+  topics: ['System Design', 'Design Systems', 'Tech Updates'],
+  // Update to https://www.youtube.com/@devunfold after renaming the handle in YouTube Studio
+  url: 'https://www.youtube.com/@theguyfromnavimumbai',
 };
 
 export const contact = {

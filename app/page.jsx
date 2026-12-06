@@ -4,6 +4,7 @@ import {
   skills,
   contact,
   personalIdentity,
+  creatorChannel,
   cvPath,
 } from '@/data/content';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -35,9 +36,11 @@ export default function Home() {
         </h1>
 
         <p className="hero-bio">
-          I&rsquo;m Manraj, a full-stack developer based in {personalIdentity.location}.
-          I build web applications end-to-end, from interface to infrastructure,
-          most recently as Technical Lead on a B2B marketplace.
+          I&rsquo;m Manraj, a full-stack developer and YouTube creator at{' '}
+          <ExternalLink href={creatorChannel.url}>{creatorChannel.name}</ExternalLink>{' '}
+          based in {personalIdentity.location}. I build web applications end-to-end,
+          from interface to infrastructure, most recently as Technical Lead on a
+          B2B marketplace.
         </p>
 
         <div className="hero-actions">
@@ -127,6 +130,35 @@ export default function Home() {
           </ul>
         </section>
 
+        {/* ── YOUTUBE / CREATOR ── */}
+        <section aria-labelledby="creator-heading" className="section">
+          <h2 id="creator-heading" className="section-label">Creator &mdash; YouTube</h2>
+          <ul className="project-list">
+            <li className="project-item">
+              <div className="project-head">
+                <h3 className="project-name">
+                  <ExternalLink href={creatorChannel.url} className="project-link">
+                    {creatorChannel.name}
+                    <span className="project-arrow" aria-hidden="true"> ↗</span>
+                  </ExternalLink>
+                </h3>
+                <div className="project-meta">
+                  <span className="tag tag--live">YouTube</span>
+                  <span className="project-year">{creatorChannel.role}</span>
+                </div>
+              </div>
+              <p className="project-desc">{creatorChannel.description}</p>
+              {creatorChannel.topics.length > 0 && (
+                <div className="project-foot">
+                  <ul className="stack-list" aria-label={`${creatorChannel.name} topics`}>
+                    {creatorChannel.topics.map((topic) => <li key={topic}>{topic}</li>)}
+                  </ul>
+                </div>
+              )}
+            </li>
+          </ul>
+        </section>
+
         {/* ── SKILLS ── */}
         <section aria-labelledby="skills-heading" className="section">
           <h2 id="skills-heading" className="section-label">Tools I use</h2>
@@ -154,10 +186,13 @@ export default function Home() {
       {/* ── FOOTER ── */}
       <footer className="site-footer">
         <p className="footer-note">
-          <em>Manraj Chauhan</em>{' '}&mdash; full stack developer
+          <em>Manraj Chauhan</em>{' '}&mdash; full stack developer &amp; youtube creator
         </p>
         <nav className="footer-links" aria-label="Social links">
           {/* rel="me" tells search engines these profiles belong to the site owner. */}
+          <ExternalLink href={creatorChannel.url} rel="me noopener noreferrer">
+            YouTube ({creatorChannel.name})
+          </ExternalLink>
           {contact.github && (
             <ExternalLink href={contact.github} rel="me noopener noreferrer">GitHub</ExternalLink>
           )}

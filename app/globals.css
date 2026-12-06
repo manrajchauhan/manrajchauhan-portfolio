@@ -222,6 +222,17 @@ a { color: inherit; text-decoration: none; }
   max-width: 520px;
 }
 
+.hero-bio a {
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast);
+}
+
+.hero-bio a:hover {
+  color: var(--color-text-secondary);
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
