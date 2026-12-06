@@ -112,8 +112,7 @@ export const creatorChannel = {
   role: 'YouTube Creator',
   description: 'Visual explainers on system design, design systems, and tech updates.',
   topics: ['System Design', 'Design Systems', 'Tech Updates'],
-  // Update to https://www.youtube.com/@devunfold after renaming the handle in YouTube Studio
-  url: 'https://www.youtube.com/@theguyfromnavimumbai',
+  url: 'https://www.youtube.com/@DevUnfold',
 };
 
 export const contact = {
