@@ -9,9 +9,8 @@ export const projects = [
   {
     title: 'Indiana Marketplace',
     description:
-      'B2B industrial marketplace. As Technical Lead I own the frontend, backend, REST APIs, database architecture and deployments, including an interactive 3D virtual exhibition hall for live product showcases.',
+      'B2B industrial marketplace with an interactive 3D exhibition hall. I lead the frontend, backend, database and deployments.',
     stack: ['Next.js', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'React Three Fiber'],
-    status: 'live',
     year: '2025',
     url: 'https://indianamarketplace.com/',
     github: '',
@@ -21,9 +20,8 @@ export const projects = [
   {
     title: 'Equiflex',
     description:
-      'Frontend for a finance management platform, built through Solsn Technologies. Responsive interface with smooth REST API integration.',
+      'Responsive frontend for a finance management platform, built through Solsn Technologies.',
     stack: ['Next.js', 'REST APIs'],
-    status: 'live',
     year: '', // TODO: year shipped
     url: 'https://www.equiflex.in/',
     github: '',
@@ -33,9 +31,8 @@ export const projects = [
   {
     title: 'MarkMe',
     description:
-      'Browser-first Markdown editor with live side-by-side preview, DOMPurify sanitisation and offline auto-save. Built solo from idea to deployment.',
+      'Markdown editor with live side-by-side preview and offline auto-save. Designed, built and shipped solo.',
     stack: ['React', 'Next.js', 'Tailwind CSS', 'DOMPurify', 'Cloudflare Pages'],
-    status: 'live',
     year: '2026',
     url: 'https://markme-5uj.pages.dev/',
     github: '',
@@ -45,9 +42,8 @@ export const projects = [
   {
     title: 'Solsn Technologies',
     description:
-      'Corporate site for my design and development agency. Clean UI, modern animation and SEO-focused build.',
+      'Website for my design and development agency.',
     stack: ['Next.js', 'Tailwind CSS', 'Motion', 'Cloudinary'],
-    status: 'live',
     year: '', // TODO: year launched
     url: 'https://solsn.com/',
     github: '',
@@ -58,7 +54,6 @@ export const projects = [
     title: 'Lean Build',
     description: 'Personal project exploring product development workflows and lean engineering.',
     stack: [],
-    status: 'built',
     year: '', // TODO: year
     url: null, // TODO: repo or write-up link
     github: '',
@@ -72,7 +67,7 @@ export const experience = [
     role: 'Technical Lead',
     org: 'Indiana Marketplace',
     period: '2025 – 2026',
-    note: 'Led a B2B marketplace build: architecture, code review, CI/CD and production releases.',
+    note: 'Led architecture, code review, CI/CD and production releases.',
   },
   {
     role: 'Founder & Full Stack Developer',
@@ -103,15 +98,13 @@ export const personalIdentity = {
   domain: 'manrajchauhan.com',
   role: 'Full Stack Developer & YouTube Creator',
   location: 'Navi Mumbai, India',
-  // Shows a small "Available for work" badge in the hero when true.
+  // Shows a small "Available for new projects" badge in the hero when true.
   availableForWork: true,
 };
 
 export const creatorChannel = {
   name: 'DevUnfold',
-  role: 'YouTube Creator',
-  description: 'Visual explainers on system design, design systems, and tech updates.',
-  topics: ['System Design', 'Design Systems', 'Tech Updates'],
+  description: 'Visual explainers on system design, design systems and tech updates.',
   url: 'https://www.youtube.com/@DevUnfold',
 };
 

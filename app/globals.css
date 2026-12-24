@@ -16,7 +16,6 @@
   --color-border: #e2dfd7;
   --color-border-strong: #c9c5bb;
   --color-focus: #1a1917;
-  --color-tag-bg: #ebe8e0;
   --color-live: #15803d;             /*  4.8:1 */
   color-scheme: light;
 }
@@ -30,7 +29,6 @@
   --color-border: #2c2b28;
   --color-border-strong: #44423d;
   --color-focus: #f0ede6;
-  --color-tag-bg: #2a2926;
   --color-live: #4ade80;
   color-scheme: dark;
 }
@@ -146,22 +144,27 @@ a { color: inherit; text-decoration: none; }
 }
 
 .theme-toggle {
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px; /* line the icon up with the column edge */
   color: var(--color-text-secondary);
   background: transparent;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 999px;
-  padding: 6px 14px;
-  min-height: 32px;
+  border: 0;
   cursor: pointer;
-  transition: color var(--duration-fast), border-color var(--duration-fast);
+  transition: color var(--duration-fast);
 }
 
-.theme-toggle:hover {
-  color: var(--color-foreground);
-  border-color: var(--color-foreground);
-}
+.theme-toggle svg { width: 20px; height: 20px; }
+
+/* Show the theme you would switch to. */
+.icon-sun,
+:root[data-theme="dark"] .icon-moon { display: none; }
+:root[data-theme="dark"] .icon-sun { display: block; }
+
+.theme-toggle:hover { color: var(--color-foreground); }
 
 .section { margin-top: 72px; }
 
@@ -313,34 +316,11 @@ a { color: inherit; text-decoration: none; }
 .project-link:hover { text-decoration-color: currentColor; }
 
 .project-arrow {
-  font-family: var(--font-sans), sans-serif;
-  font-size: 0.7em;
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 6px;
   color: var(--color-text-muted);
-}
-
-.project-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.tag {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  background: var(--color-tag-bg);
-  color: var(--color-text-secondary);
-  padding: 3px 8px;
-  border-radius: 4px;
-  white-space: nowrap;
-}
-
-.tag--live {
-  background: var(--color-foreground);
-  color: var(--color-bg);
 }
 
 .project-year {
@@ -373,20 +353,23 @@ a { color: inherit; text-decoration: none; }
 .stack-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-}
-
-.stack-list li {
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  color: var(--color-text-secondary);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  padding: 2px 8px;
+  line-height: 1.8;
+  color: var(--color-text-muted);
 }
 
-.stack-list--large { margin-top: 20px; gap: 8px; }
-.stack-list--large li { font-size: 13px; padding: 4px 10px; }
+.stack-list li:not(:last-child)::after {
+  content: "·";
+  content: "·" / ""; /* keeps screen readers from announcing the dot */
+  margin: 0 8px;
+}
+
+.stack-list--large {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
 
 .project-code {
   font-family: var(--font-mono), monospace;
@@ -489,12 +472,6 @@ a { color: inherit; text-decoration: none; }
   color: var(--color-text-muted);
 }
 
-.footer-note em {
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 16px;
-  color: var(--color-text-secondary);
-}
-
 .footer-links { display: flex; gap: 20px; }
 
 .footer-links a {
@@ -531,7 +508,6 @@ main          { animation: fadeUp 0.5s var(--ease-out) 0.1s both; }
   .top-bar { margin-bottom: 48px; }
   .site-header { margin-bottom: 56px; }
   .hero-bio { font-size: 16px; }
-  .project-head { flex-direction: column; gap: 8px; }
   .experience-head { flex-direction: column; gap: 2px; }
   .contact { padding: 28px 20px; }
 }
