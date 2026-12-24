@@ -16,14 +16,6 @@ function Icon({ children, ...rest }) {
   );
 }
 
-export function ArrowIcon(props) {
-  return (
-    <Icon {...props}>
-      <path d="M7 17 17 7M8 7h9v9" />
-    </Icon>
-  );
-}
-
 export function SunIcon(props) {
   return (
     <Icon {...props}>

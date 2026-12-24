@@ -9,7 +9,6 @@ import {
 } from '@/data/content';
 import ThemeToggle from '@/components/ThemeToggle';
 import ExternalLink from '@/components/ExternalLink';
-import { ArrowIcon } from '@/components/Icons';
 
 export default function Home() {
   return (
@@ -37,7 +36,8 @@ export default function Home() {
         </h1>
 
         <p className="hero-bio">
-          I build web applications end to end, from interface to infrastructure. Based in{' '}
+          Founder of <ExternalLink href="https://solsn.com/">Solsn Technologies</ExternalLink>. I build
+          web applications end to end, from interface to infrastructure. Based in{' '}
           {personalIdentity.location}, I also run{' '}
           <ExternalLink href={creatorChannel.url}>{creatorChannel.name}</ExternalLink> on YouTube.
         </p>
@@ -68,7 +68,6 @@ export default function Home() {
                     {project.url ? (
                       <ExternalLink href={project.url} className="project-link">
                         {project.title}
-                        <ArrowIcon className="project-arrow" />
                       </ExternalLink>
                     ) : (
                       project.title
@@ -127,7 +126,6 @@ export default function Home() {
                 <h3 className="project-name">
                   <ExternalLink href={creatorChannel.url} className="project-link">
                     {creatorChannel.name}
-                    <ArrowIcon className="project-arrow" />
                   </ExternalLink>
                 </h3>
               </div>
