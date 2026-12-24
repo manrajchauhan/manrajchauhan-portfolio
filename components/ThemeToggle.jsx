@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { MoonIcon, SunIcon } from '@/components/Icons';
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(null);
@@ -24,7 +25,9 @@ export default function ThemeToggle() {
       aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
       suppressHydrationWarning
     >
-      {theme === 'dark' ? 'Light' : 'Dark'}
+      {/* CSS shows the right icon from data-theme, so it is correct before hydration. */}
+      <SunIcon className="icon-sun" />
+      <MoonIcon className="icon-moon" />
     </button>
   );
 }

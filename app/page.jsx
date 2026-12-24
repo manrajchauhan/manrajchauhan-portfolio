@@ -36,11 +36,10 @@ export default function Home() {
         </h1>
 
         <p className="hero-bio">
-          I&rsquo;m Manraj, a full-stack developer and YouTube creator at{' '}
-          <ExternalLink href={creatorChannel.url}>{creatorChannel.name}</ExternalLink>{' '}
-          based in {personalIdentity.location}. I build web applications end-to-end,
-          from interface to infrastructure, most recently as Technical Lead on a
-          B2B marketplace.
+          Founder of <ExternalLink href="https://solsn.com/">Solsn Technologies</ExternalLink>. I build
+          web applications end to end, from interface to infrastructure. Based in{' '}
+          {personalIdentity.location}, I also run{' '}
+          <ExternalLink href={creatorChannel.url}>{creatorChannel.name}</ExternalLink> on YouTube.
         </p>
 
         <div className="hero-actions">
@@ -62,53 +61,41 @@ export default function Home() {
           <h2 id="projects-heading" className="section-label">Selected work</h2>
 
           <ul className="project-list">
-            {projects.map((project) => {
-              const meta = (
-                <div className="project-meta">
-                  <span className={`tag ${project.status === 'live' ? 'tag--live' : ''}`}>
-                    {project.status === 'live' ? 'Live' : 'Built'}
-                  </span>
+            {projects.map((project) => (
+              <li key={project.title} className="project-item">
+                <div className="project-head">
+                  <h3 className="project-name">
+                    {project.url ? (
+                      <ExternalLink href={project.url} className="project-link">
+                        {project.title}
+                      </ExternalLink>
+                    ) : (
+                      project.title
+                    )}
+                  </h3>
                   {project.year && <span className="project-year">{project.year}</span>}
                 </div>
-              );
 
-              return (
-                <li key={project.title} className="project-item">
-                  <div className="project-head">
-                    <h3 className="project-name">
-                      {project.url ? (
-                        <ExternalLink href={project.url} className="project-link">
-                          {project.title}
-                          <span className="project-arrow" aria-hidden="true"> ↗</span>
-                        </ExternalLink>
-                      ) : (
-                        project.title
-                      )}
-                    </h3>
-                    {meta}
+                <p className="project-desc">{project.description}</p>
+
+                {project.result && <p className="project-result">{project.result}</p>}
+
+                {(project.stack.length > 0 || project.github) && (
+                  <div className="project-foot">
+                    {project.stack.length > 0 && (
+                      <ul className="stack-list" aria-label={`${project.title} tech stack`}>
+                        {project.stack.map((s) => <li key={s}>{s}</li>)}
+                      </ul>
+                    )}
+                    {project.github && (
+                      <ExternalLink href={project.github} className="project-code">
+                        Code
+                      </ExternalLink>
+                    )}
                   </div>
-
-                  <p className="project-desc">{project.description}</p>
-
-                  {project.result && <p className="project-result">{project.result}</p>}
-
-                  {(project.stack.length > 0 || project.github) && (
-                    <div className="project-foot">
-                      {project.stack.length > 0 && (
-                        <ul className="stack-list" aria-label={`${project.title} tech stack`}>
-                          {project.stack.map((s) => <li key={s}>{s}</li>)}
-                        </ul>
-                      )}
-                      {project.github && (
-                        <ExternalLink href={project.github} className="project-code">
-                          Code
-                        </ExternalLink>
-                      )}
-                    </div>
-                  )}
-                </li>
-              );
-            })}
+                )}
+              </li>
+            ))}
           </ul>
         </section>
 
@@ -132,29 +119,17 @@ export default function Home() {
 
         {/* ── YOUTUBE / CREATOR ── */}
         <section aria-labelledby="creator-heading" className="section">
-          <h2 id="creator-heading" className="section-label">Creator &mdash; YouTube</h2>
+          <h2 id="creator-heading" className="section-label">YouTube</h2>
           <ul className="project-list">
             <li className="project-item">
               <div className="project-head">
                 <h3 className="project-name">
                   <ExternalLink href={creatorChannel.url} className="project-link">
                     {creatorChannel.name}
-                    <span className="project-arrow" aria-hidden="true"> ↗</span>
                   </ExternalLink>
                 </h3>
-                <div className="project-meta">
-                  <span className="tag tag--live">YouTube</span>
-                  <span className="project-year">{creatorChannel.role}</span>
-                </div>
               </div>
               <p className="project-desc">{creatorChannel.description}</p>
-              {creatorChannel.topics.length > 0 && (
-                <div className="project-foot">
-                  <ul className="stack-list" aria-label={`${creatorChannel.name} topics`}>
-                    {creatorChannel.topics.map((topic) => <li key={topic}>{topic}</li>)}
-                  </ul>
-                </div>
-              )}
             </li>
           </ul>
         </section>
@@ -173,7 +148,7 @@ export default function Home() {
             Have a project in mind?
           </h2>
           <p className="contact-copy">
-            I&rsquo;m open to freelance work and full-time roles. The fastest way to reach me is email.
+            Open to freelance work and full-time roles.
           </p>
           {contact.email && (
             <a className="contact-email" href={`mailto:${contact.email}`}>
@@ -185,13 +160,11 @@ export default function Home() {
 
       {/* ── FOOTER ── */}
       <footer className="site-footer">
-        <p className="footer-note">
-          <em>Manraj Chauhan</em>{' '}&mdash; full stack developer &amp; youtube creator
-        </p>
+        <p className="footer-note">Manraj Chauhan</p>
         <nav className="footer-links" aria-label="Social links">
           {/* rel="me" tells search engines these profiles belong to the site owner. */}
           <ExternalLink href={creatorChannel.url} rel="me noopener noreferrer">
-            YouTube ({creatorChannel.name})
+            YouTube
           </ExternalLink>
           {contact.github && (
             <ExternalLink href={contact.github} rel="me noopener noreferrer">GitHub</ExternalLink>
