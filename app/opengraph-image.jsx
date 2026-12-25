@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 
 export const dynamic = 'force-static';
@@ -5,7 +7,11 @@ export const alt = 'Manraj Chauhan — Full Stack Developer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default function OpengraphImage() {
+const BAND_COLORS = ['#2440ff', '#0a7d5a', '#ff7ac0', '#e8431f'];
+
+export default async function OpengraphImage() {
+  const archivo = await readFile(join(process.cwd(), 'assets/Archivo-ExpandedBlack.ttf'));
+
   return new ImageResponse(
     (
       <div
@@ -15,24 +21,23 @@ export default function OpengraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: '80px',
-          background: '#faf9f6',
-          color: '#1a1917',
-          fontFamily: 'Georgia, serif',
+          background: '#ffd43b',
+          color: '#14120b',
+          fontFamily: 'Archivo',
         }}
       >
-        <div style={{ fontSize: 28, color: '#5c5852', letterSpacing: 1 }}>manrajchauhan.com</div>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 84, lineHeight: 1.1 }}>Manraj Chauhan</div>
-          <div style={{ fontSize: 48, color: '#5c5852', fontStyle: 'italic', marginTop: 16 }}>
-            Full Stack Developer
-          </div>
+        <div style={{ display: 'flex', flexDirection: 'column', padding: '44px 56px 0' }}>
+          <div style={{ fontSize: 196, lineHeight: 0.9, letterSpacing: -10 }}>Manraj</div>
+          <div style={{ fontSize: 196, lineHeight: 0.9, letterSpacing: -10 }}>Chauhan</div>
+          <div style={{ fontSize: 40, letterSpacing: -1, marginTop: 40 }}>Full Stack Developer</div>
         </div>
-        <div style={{ fontSize: 26, color: '#5c5852' }}>
-          Next.js · Node.js · TypeScript · MongoDB · PostgreSQL
+        <div style={{ display: 'flex', height: 88 }}>
+          {BAND_COLORS.map((color) => (
+            <div key={color} style={{ flex: 1, background: color }} />
+          ))}
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts: [{ name: 'Archivo', data: archivo, weight: 900 }] },
   );
 }

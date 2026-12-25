@@ -8,11 +8,12 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="page-container">
-      <h1 className="hero-headline">Page not found</h1>
-      <p className="hero-bio">
-        This page doesn&rsquo;t exist. <Link href="/">Go to Manraj Chauhan&rsquo;s homepage</Link>.
-      </p>
+    <main id="main-content" className="not-found gutter">
+      <h1 className="display">Page not found</h1>
+      <p className="lead">This page doesn&rsquo;t exist.</p>
+      <Link className="button button--large" href="/">
+        Go to the homepage
+      </Link>
     </main>
   );
 }

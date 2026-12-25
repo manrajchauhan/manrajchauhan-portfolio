@@ -7,175 +7,105 @@ import {
   creatorChannel,
   cvPath,
 } from '@/data/content';
-import ThemeToggle from '@/components/ThemeToggle';
 import ExternalLink from '@/components/ExternalLink';
+import ProjectBand from '@/components/ProjectBand';
+
+// A band is one big link, so a project without anywhere to go is left out.
+const liveProjects = projects.filter((project) => project.url);
 
 export default function Home() {
   return (
-    <div className="page-container">
+    <>
+      <header className="hero yellow gutter">
+        <div className="top-bar">
+          <nav aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <ExternalLink href={cvPath}>View CV</ExternalLink>
+        </div>
 
-      {/* ── TOP BAR ── */}
-      <div className="top-bar">
-        <span className="identity-label">manrajchauhan.com</span>
-        <ThemeToggle />
-      </div>
-
-      {/* ── HERO ── */}
-      <header className="site-header">
-        {personalIdentity.availableForWork && (
-          <p className="availability">
-            <span className="availability-dot" aria-hidden="true" />
-            Available for new projects
-          </p>
-        )}
-
-        <h1 className="hero-headline">
-          <span className="hero-name">Manraj Chauhan</span>
-          Full Stack Developer,<br />
-          <em>building things for the web.</em>
+        <h1 className="hero-name">
+          <span>Manraj</span> <span>Chauhan</span>
         </h1>
 
-        <p className="hero-bio">
-          Founder of <ExternalLink href="https://solsn.com/">Solsn Technologies</ExternalLink>. I build
-          web applications end to end, from interface to infrastructure. Based in{' '}
-          {personalIdentity.location}, I also run{' '}
-          <ExternalLink href={creatorChannel.url}>{creatorChannel.name}</ExternalLink> on YouTube.
-        </p>
-
-        <div className="hero-actions">
-          {contact.email && (
-            <a className="button button--primary" href={`mailto:${contact.email}`}>
-              Get in touch
-            </a>
-          )}
-          <ExternalLink className="button" href={cvPath}>
-            View CV
-          </ExternalLink>
+        <div className="hero-foot">
+          <p className="lead">
+            Full Stack Developer building web applications end to end, from interface to
+            infrastructure.
+          </p>
+          <a className="button" href="#contact">
+            {personalIdentity.availableForWork ? 'Available for new projects' : 'Get in touch'}
+          </a>
         </div>
       </header>
 
       <main id="main-content">
-
-        {/* ── PROJECTS ── */}
-        <section aria-labelledby="projects-heading">
-          <h2 id="projects-heading" className="section-label">Selected work</h2>
-
-          <ul className="project-list">
-            {projects.map((project) => (
-              <li key={project.title} className="project-item">
-                <div className="project-head">
-                  <h3 className="project-name">
-                    {project.url ? (
-                      <ExternalLink href={project.url} className="project-link">
-                        {project.title}
-                      </ExternalLink>
-                    ) : (
-                      project.title
-                    )}
-                  </h3>
-                  {project.year && <span className="project-year">{project.year}</span>}
-                </div>
-
-                <p className="project-desc">{project.description}</p>
-
-                {project.result && <p className="project-result">{project.result}</p>}
-
-                {(project.stack.length > 0 || project.github) && (
-                  <div className="project-foot">
-                    {project.stack.length > 0 && (
-                      <ul className="stack-list" aria-label={`${project.title} tech stack`}>
-                        {project.stack.map((s) => <li key={s}>{s}</li>)}
-                      </ul>
-                    )}
-                    {project.github && (
-                      <ExternalLink href={project.github} className="project-code">
-                        Code
-                      </ExternalLink>
-                    )}
-                  </div>
-                )}
-              </li>
+        <section id="work" aria-labelledby="work-heading">
+          <h2 id="work-heading" className="sr-only">Selected work</h2>
+          <ul>
+            {liveProjects.map((project) => (
+              <ProjectBand key={project.title} project={project} />
             ))}
           </ul>
         </section>
 
-        {/* ── EXPERIENCE ── */}
-        <section aria-labelledby="experience-heading" className="section">
-          <h2 id="experience-heading" className="section-label">Experience</h2>
-          <ul className="experience-list">
-            {experience.map((job) => (
-              <li key={job.org} className="experience-item">
-                <div className="experience-head">
-                  <span className="experience-role">
-                    {job.role} <span className="experience-org">· {job.org}</span>
-                  </span>
-                  <span className="experience-period">{job.period}</span>
-                </div>
-                <p className="experience-note">{job.note}</p>
-              </li>
-            ))}
-          </ul>
+        <section id="about" aria-labelledby="about-heading" className="about section gutter">
+          <div className="about-column">
+            <h2 id="about-heading" className="title">About me</h2>
+            <p className="about-bio">
+              Founder of <ExternalLink href="https://solsn.com/">Solsn Technologies</ExternalLink>. I
+              build web applications end to end, from interface to infrastructure. Based in{' '}
+              {personalIdentity.location}.
+            </p>
+            <h3 className="tools-heading">Tools I use</h3>
+            <p className="tools">{skills.join(', ')}</p>
+          </div>
+
+          <div className="about-column">
+            <h2 className="subtitle">Experience</h2>
+            <ul className="jobs">
+              {experience.map((job) => (
+                <li key={job.org}>
+                  <h3>{job.role}</h3>
+                  <p>{job.org}, {job.period}</p>
+                  <p>{job.note}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
-        {/* ── YOUTUBE / CREATOR ── */}
-        <section aria-labelledby="creator-heading" className="section">
-          <h2 id="creator-heading" className="section-label">YouTube</h2>
-          <ul className="project-list">
-            <li className="project-item">
-              <div className="project-head">
-                <h3 className="project-name">
-                  <ExternalLink href={creatorChannel.url} className="project-link">
-                    {creatorChannel.name}
-                  </ExternalLink>
-                </h3>
-              </div>
-              <p className="project-desc">{creatorChannel.description}</p>
-            </li>
-          </ul>
+        <section aria-labelledby="creator-heading" className="creator section black gutter">
+          <div>
+            <h2 id="creator-heading" className="title">I also run {creatorChannel.name}.</h2>
+            <p>{creatorChannel.description}</p>
+          </div>
+          <ExternalLink className="button button--large button--yellow" href={creatorChannel.url}>
+            Watch on YouTube
+          </ExternalLink>
         </section>
 
-        {/* ── SKILLS ── */}
-        <section aria-labelledby="skills-heading" className="section">
-          <h2 id="skills-heading" className="section-label">Tools I use</h2>
-          <ul className="stack-list stack-list--large">
-            {skills.map((s) => <li key={s}>{s}</li>)}
-          </ul>
-        </section>
-
-        {/* ── CONTACT ── */}
-        <section aria-labelledby="contact-heading" className="section contact">
-          <h2 id="contact-heading" className="contact-heading">
-            Have a project in mind?
-          </h2>
-          <p className="contact-copy">
-            Open to freelance work and full-time roles.
-          </p>
-          {contact.email && (
-            <a className="contact-email" href={`mailto:${contact.email}`}>
-              {contact.email}
-            </a>
-          )}
+        <section id="contact" aria-labelledby="contact-heading" className="contact section yellow gutter">
+          <h2 id="contact-heading" className="display">Have a project in mind?</h2>
+          <p>Open to freelance work and full-time roles.</p>
+          <a className="button button--large" href={`mailto:${contact.email}`}>
+            {contact.email}
+          </a>
         </section>
       </main>
 
-      {/* ── FOOTER ── */}
-      <footer className="site-footer">
-        <p className="footer-note">Manraj Chauhan</p>
-        <nav className="footer-links" aria-label="Social links">
+      <footer className="site-footer black gutter">
+        <p>{personalIdentity.name}</p>
+        <nav aria-label="Social links">
           {/* rel="me" tells search engines these profiles belong to the site owner. */}
-          <ExternalLink href={creatorChannel.url} rel="me noopener noreferrer">
-            YouTube
-          </ExternalLink>
-          {contact.github && (
-            <ExternalLink href={contact.github} rel="me noopener noreferrer">GitHub</ExternalLink>
-          )}
-          {contact.linkedin && (
-            <ExternalLink href={contact.linkedin} rel="me noopener noreferrer">LinkedIn</ExternalLink>
-          )}
+          <ExternalLink href={creatorChannel.url} rel="me noopener noreferrer">YouTube</ExternalLink>
+          <ExternalLink href={contact.github} rel="me noopener noreferrer">GitHub</ExternalLink>
+          <ExternalLink href={contact.linkedin} rel="me noopener noreferrer">LinkedIn</ExternalLink>
           <ExternalLink href={cvPath}>CV</ExternalLink>
         </nav>
       </footer>
-
-    </div>
+    </>
   );
 }

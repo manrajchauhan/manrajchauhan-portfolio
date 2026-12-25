@@ -3,11 +3,16 @@
  * Do NOT add fabricated descriptions, URLs, or metrics.
  *
  * Fields marked TODO are waiting on Manraj and simply don't render while empty.
+ *
+ * Each project with a `url` gets its own full-width band on the homepage.
+ * `color` is the band's colour: blue, green, pink, red, yellow or black.
+ * `shortTitle` is an optional shorter name for the large lettering.
  */
 
 export const projects = [
   {
     title: 'Indiana Marketplace',
+    color: 'blue',
     description:
       'B2B industrial marketplace with an interactive 3D exhibition hall. I lead the frontend, backend, database and deployments.',
     stack: ['Next.js', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'React Three Fiber'],
@@ -19,6 +24,7 @@ export const projects = [
   },
   {
     title: 'Equiflex',
+    color: 'green',
     description:
       'Responsive frontend for a finance management platform, built through Solsn Technologies.',
     stack: ['Next.js', 'REST APIs'],
@@ -30,6 +36,7 @@ export const projects = [
   },
   {
     title: 'MarkMe',
+    color: 'pink',
     description:
       'Markdown editor with live side-by-side preview and offline auto-save. Designed, built and shipped solo.',
     stack: ['React', 'Next.js', 'Tailwind CSS', 'DOMPurify', 'Cloudflare Pages'],
@@ -41,6 +48,8 @@ export const projects = [
   },
   {
     title: 'Solsn Technologies',
+    shortTitle: 'Solsn',
+    color: 'red',
     description:
       'Website for my design and development agency.',
     stack: ['Next.js', 'Tailwind CSS', 'Motion', 'Cloudinary'],
@@ -52,10 +61,11 @@ export const projects = [
   },
   {
     title: 'Lean Build',
+    color: 'yellow',
     description: 'Personal project exploring product development workflows and lean engineering.',
     stack: [],
     year: '', // TODO: year
-    url: null, // TODO: repo or write-up link
+    url: null, // TODO: repo or write-up link (stays off the homepage until then)
     github: '',
     result: '',
     category: 'personal',
@@ -98,7 +108,7 @@ export const personalIdentity = {
   domain: 'manrajchauhan.com',
   role: 'Full Stack Developer & YouTube Creator',
   location: 'Navi Mumbai, India',
-  // Shows a small "Available for new projects" badge in the hero when true.
+  // Makes the hero button say "Available for new projects" when true.
   availableForWork: true,
 };
 

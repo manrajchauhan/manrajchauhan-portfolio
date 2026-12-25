@@ -1,36 +1,18 @@
 import './globals.css';
-import { Inter, Newsreader, JetBrains_Mono } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 import SkipLink from '@/components/SkipLink';
 import JsonLd from '@/components/JsonLd';
 
-const sans = Inter({
+// The width axis gives the wide headline lettering and the normal text from one file.
+const archivo = Archivo({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-sans',
+  axes: ['wdth'],
+  variable: '--font-archivo',
 });
-
-const serif = Newsreader({
-  subsets: ['latin'],
-  display: 'swap',
-  style: ['normal', 'italic'],
-  variable: '--font-serif',
-});
-
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  display: 'swap',
-  // Only small labels use the mono face; don't let it compete with the headline font for bandwidth.
-  preload: false,
-  variable: '--font-mono',
-});
-
-const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}`;
 
 export const viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#faf9f6' },
-    { media: '(prefers-color-scheme: dark)', color: '#121211' },
-  ],
+  themeColor: '#ffd43b',
 };
 
 const TITLE = 'Manraj Chauhan — Full Stack Developer & YouTube Creator';
@@ -83,15 +65,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      data-theme="light"
-      className={`${sans.variable} ${serif.variable} ${mono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={archivo.variable}>
       <head>
-        {/* Apply a saved theme before first paint to avoid a flash. */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <JsonLd />
       </head>
       <body>
