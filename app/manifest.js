@@ -6,8 +6,8 @@ export default function manifest() {
     short_name: 'Manraj',
     start_url: '/',
     display: 'browser',
-    background_color: '#faf9f6',
-    theme_color: '#faf9f6',
+    background_color: '#ffd43b',
+    theme_color: '#ffd43b',
     icons: [
       { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
       { src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
