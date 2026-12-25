@@ -10,8 +10,7 @@ import {
 import ExternalLink from '@/components/ExternalLink';
 import ProjectBand from '@/components/ProjectBand';
 
-// A band is one big link, so a project without anywhere to go is left out.
-const liveProjects = projects.filter((project) => project.url);
+const visibleProjects = projects.filter((project) => !project.hidden);
 
 export default function Home() {
   return (
@@ -45,7 +44,7 @@ export default function Home() {
         <section id="work" aria-labelledby="work-heading">
           <h2 id="work-heading" className="sr-only">Selected work</h2>
           <ul>
-            {liveProjects.map((project) => (
+            {visibleProjects.map((project) => (
               <ProjectBand key={project.title} project={project} />
             ))}
           </ul>
