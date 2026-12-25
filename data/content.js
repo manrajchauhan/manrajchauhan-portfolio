@@ -99,6 +99,12 @@ export const experience = [
     period: '2023 – present',
     note: 'Agency delivering web apps, e-commerce, branding and automation for clients.',
   },
+  {
+    role: 'YouTube Creator',
+    org: 'DevUnfold',
+    period: '2026 – present',
+    note: 'Making visual explainers that break down software and architecture step by step.',
+  },
 ];
 
 export const skills = [
