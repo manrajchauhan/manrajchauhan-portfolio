@@ -4,7 +4,8 @@
  *
  * Fields marked TODO are waiting on Manraj and simply don't render while empty.
  *
- * Each project with a `url` gets its own full-width band on the homepage.
+ * Each project gets its own full-width band on the homepage, unless `hidden` is true.
+ * With a `url`, the whole band links to the project. Without one, it is plain text.
  * `color` is the band's colour: blue, green, pink, red, yellow or black.
  * `shortTitle` is an optional shorter name for the large lettering.
  */
@@ -21,6 +22,18 @@ export const projects = [
     github: '',
     result: '', // TODO: one concrete outcome (users, listings, speed-up…)
     category: 'professional',
+  },
+  {
+    title: 'Solsn Dashboard',
+    color: 'yellow',
+    description:
+      'Business management product from Solsn Technologies. Leads, quotes, GST invoices, projects and a client portal in one place.',
+    stack: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Tailwind CSS'],
+    year: '2026',
+    url: null, // TODO: add the public address once the product is online
+    github: '',
+    result: '',
+    category: 'personal',
   },
   {
     title: 'Equiflex',
@@ -61,11 +74,12 @@ export const projects = [
   },
   {
     title: 'Lean Build',
-    color: 'yellow',
+    hidden: true, // TODO: remove this line once it has a link or more detail
+    color: 'black',
     description: 'Personal project exploring product development workflows and lean engineering.',
     stack: [],
     year: '', // TODO: year
-    url: null, // TODO: repo or write-up link (stays off the homepage until then)
+    url: null, // TODO: repo or write-up link
     github: '',
     result: '',
     category: 'personal',
